@@ -2,7 +2,9 @@ package com.shulv.record;
 
 import com.shulv.common.CurrentUser;
 import com.shulv.workflow.BowelWorkflow;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,5 +39,10 @@ public class RecordController {
     @GetMapping
     public List<RecordResponse> list() {
         return workflow.list(CurrentUser.id());
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        workflow.delete(CurrentUser.id(), id);
     }
 }

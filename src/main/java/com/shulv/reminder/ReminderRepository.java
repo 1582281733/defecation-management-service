@@ -11,6 +11,8 @@ public interface ReminderRepository extends JpaRepository<Reminder, Long> {
 
     List<Reminder> findByUserIdAndTypeIn(Long userId, Collection<ReminderType> types);
 
+    List<Reminder> findByUserIdAndRecordId(Long userId, Long recordId);
+
     List<Reminder> findTop20ByUserIdAndStatusAndDueAtLessThanEqualOrderByDueAtAsc(
             Long userId, ReminderStatus status, LocalDateTime dueAt);
 

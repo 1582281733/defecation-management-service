@@ -85,6 +85,15 @@ public class ReminderService {
     }
 
     @Transactional
+    public void deleteForRecord(long userId, long recordId) {
+        List<Reminder> reminders = reminderRepository.findByUserIdAndRecordId(userId, recordId);
+        if (reminders.isEmpty()) {
+            return;
+        }
+        reminderRepository.deleteAll(reminders);
+    }
+
+    @Transactional
     public void ack(long userId, List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             return;

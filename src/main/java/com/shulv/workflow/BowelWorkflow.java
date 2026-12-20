@@ -76,6 +76,15 @@ public class BowelWorkflow {
     }
 
     @Transactional
+    public void delete(long userId, long recordId) {
+        closeAndReconcile(userId);
+        BowelRecord record = recordService.requireDeletable(userId, recordId);
+        reminderService.deleteForRecord(userId, record.getId());
+        recordService.delete(record);
+        reminderService.reconcile(userId);
+    }
+
+    @Transactional
     public PreferenceResponse preference(long userId) {
         return PreferenceResponse.from(preferenceService.getOrCreate(userId));
     }

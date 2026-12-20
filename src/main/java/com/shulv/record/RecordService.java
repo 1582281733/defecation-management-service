@@ -70,6 +70,22 @@ public class RecordService {
         return repository.findTop100ByUserIdAndEndTimeIsNotNullOrderByEndTimeDesc(userId);
     }
 
+    public BowelRecord requireDeletable(long userId, long id) {
+        BowelRecord record = repository.findByIdAndUserId(id, userId);
+        if (record == null) {
+            throw new ApiException(404, "记录不存在");
+        }
+        if (record.getEndTime() == null) {
+            throw new ApiException(400, "进行中的记录不能删除");
+        }
+        return record;
+    }
+
+    @Transactional
+    public void delete(BowelRecord record) {
+        repository.delete(record);
+    }
+
     public List<BowelRecord> allByStart(long userId) {
         return repository.findByUserIdOrderByStartTimeAsc(userId);
     }

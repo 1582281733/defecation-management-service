@@ -18,6 +18,8 @@ public interface BowelRecordRepository extends JpaRepository<BowelRecord, Long> 
 
     BowelRecord findFirstByUserIdAndEndTimeIsNotNullOrderByEndTimeDesc(Long userId);
 
+    BowelRecord findByIdAndUserId(Long id, Long userId);
+
     List<BowelRecord> findTop100ByUserIdAndEndTimeIsNotNullOrderByEndTimeDesc(Long userId);
 
     @Query("select distinct r.userId from BowelRecord r where r.status = :status")
