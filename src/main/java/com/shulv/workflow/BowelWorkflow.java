@@ -6,6 +6,7 @@ import com.shulv.preference.PreferenceService;
 import com.shulv.preference.UserPreference;
 import com.shulv.record.BowelRecord;
 import com.shulv.record.CurrentSessionResponse;
+import com.shulv.record.ManualRecordRequest;
 import com.shulv.record.RecordResponse;
 import com.shulv.record.RecordService;
 import com.shulv.reminder.ReminderResponse;
@@ -55,6 +56,14 @@ public class BowelWorkflow {
             return endedOrReject(userId, autoClosed);
         }
         return finishManual(userId);
+    }
+
+    @Transactional
+    public RecordResponse addManual(long userId, ManualRecordRequest request) {
+        closeAndReconcile(userId);
+        BowelRecord record = recordService.addManual(userId, request);
+        reminderService.reconcile(userId);
+        return RecordResponse.from(record);
     }
 
     @Transactional

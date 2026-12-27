@@ -46,6 +46,20 @@ public class RecordService {
     }
 
     @Transactional
+    public BowelRecord addManual(long userId, ManualRecordRequest request) {
+        LocalDateTime start = ManualRecordRules.parse(request.startTime, "请填写开始时间");
+        LocalDateTime end = ManualRecordRules.parse(request.endTime, "请填写结束时间");
+        ManualRecordRules.validate(start, end, AppTimes.now());
+        BowelRecord record = new BowelRecord();
+        record.setUserId(userId);
+        record.setStartTime(start);
+        record.setEndTime(end);
+        record.setStatus(RecordStatus.COMPLETED);
+        record.setCreatedAt(AppTimes.now());
+        return repository.save(record);
+    }
+
+    @Transactional
     public boolean closeExpired(long userId) {
         List<BowelRecord> ongoing = repository.findByUserIdAndStatus(userId, RecordStatus.ONGOING);
         LocalDateTime now = AppTimes.now();
